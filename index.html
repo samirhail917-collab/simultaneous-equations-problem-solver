@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simultaneous Equations Problem Solver</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#172033}main{max-width:760px;margin:40px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0002}.formula{background:#eaf1ff;padding:14px;border-radius:10px;font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}label{display:block;margin:14px 0 5px;font-weight:650}input{width:100%;padding:11px;border:1px solid #aab;border-radius:8px;box-sizing:border-box}button{margin:18px 8px 0 0;padding:11px 18px;border:0;border-radius:9px;background:#175ddc;color:#fff;font-weight:700;cursor:pointer}#out,#practice{background:#f0f7ef;padding:14px;border-radius:10px;margin-top:18px;white-space:pre-line}footer{margin-top:26px;color:#526;font-size:.92rem}</style></head>
+<body><main><h1>Simultaneous Equations Problem Solver</h1>
+<p>A study tool for two linear equations. Enter the coefficients, then compare the elimination steps with your own working.</p>
+<p class="formula">a1x + b1y = c1<br>a2x + b2y = c2</p>
+<div class="row"><label>a1<input id="a1" type="number" step="any" value="2"></label><label>b1<input id="b1" type="number" step="any" value="3"></label><label>c1<input id="c1" type="number" step="any" value="13"></label></div>
+<div class="row"><label>a2<input id="a2" type="number" step="any" value="1"></label><label>b2<input id="b2" type="number" step="any" value="-1"></label><label>c2<input id="c2" type="number" step="any" value="1"></label></div>
+<button onclick="solve()">Solve with steps</button><button onclick="question()">New practice question</button>
+<div id="out">The example above is 2x + 3y = 13 and x - y = 1. Press Solve with steps.</div>
+<div id="practice">Press New practice question, solve it on paper, then enter its coefficients above to check.</div>
+<footer>Open source under the MIT Licence. Built with plain HTML, CSS and JavaScript, with no external libraries. Spotted an error or have an idea? <a href="https://github.com/samirhail917-collab/simultaneous-equations-problem-solver/issues">Open a GitHub Issue</a>.</footer></main>
+<script>
+const v=id=>Number(document.getElementById(id).value);
+const fmt=x=>Math.round(x*1000000)/1000000;
+function solve(){const a1=v('a1'),b1=v('b1'),c1=v('c1'),a2=v('a2'),b2=v('b2'),c2=v('c2'),out=document.getElementById('out');
+if([a1,b1,c1,a2,b2,c2].some(x=>!isFinite(x))){out.textContent='Please enter a number in every box.';return;}
+const det=a1*b2-a2*b1;
+if(det===0){out.textContent='These equations do not have one unique solution: the lines are parallel or the same line.';return;}
+const x=(c1*b2-c2*b1)/det,y=(a1*c2-a2*c1)/det;
+out.textContent='Equations:\n'+a1+'x + '+b1+'y = '+c1+'\n'+a2+'x + '+b2+'y = '+c2+'\n\nEliminate y: multiply the first equation by '+b2+' and the second by '+b1+', then subtract.\nThis gives ('+a1+' x '+b2+' - '+a2+' x '+b1+')x = '+c1+' x '+b2+' - '+c2+' x '+b1+'.\nSo '+fmt(det)+'x = '+fmt(c1*b2-c2*b1)+', giving x = '+fmt(x)+'.\n\nSubstitute x = '+fmt(x)+' into an original equation to find y = '+fmt(y)+'.\nAnswer: x = '+fmt(x)+', y = '+fmt(y)+'\nCheck: '+a1+'('+fmt(x)+') + '+b1+'('+fmt(y)+') = '+fmt(a1*x+b1*y)+' and '+a2+'('+fmt(x)+') + '+b2+'('+fmt(y)+') = '+fmt(a2*x+b2*y)+'.';}
+function question(){const x=1+Math.floor(Math.random()*9),y=1+Math.floor(Math.random()*9);document.getElementById('practice').textContent='Practice: Solve x + y = '+(x+y)+' and x - y = '+(x-y)+'. Try adding the equations first, then check by entering a1=1, b1=1, c1='+(x+y)+', a2=1, b2=-1, c2='+(x-y)+' above.';}
+</script></body></html>
